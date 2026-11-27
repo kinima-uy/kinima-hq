@@ -7,7 +7,7 @@ export default function TopBar() {
   return (
     <div className="hq-topbar">
       <div className="hq-topbar-left">
-        <Link to="/centros" className="hq-topbar-brand">Kinima · HQ</Link>
+        <Link to="/centros" className="hq-brand" aria-label="Kinima HQ, ir a Centros"><img src="/logo-navy.svg" alt="Kinima" /><span className="hq-brand-tag">HQ</span></Link>
         <nav className="hq-nav">
           <NavLink to="/centros">Centros</NavLink>
           <NavLink to="/actividad">Actividad</NavLink>

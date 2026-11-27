@@ -27,8 +27,8 @@ export default function Login() {
   return (
     <div className="hq-login">
       <div className="hq-login-card">
-        <div className="hq-login-brand">Kinima · HQ</div>
-        <p className="hq-login-sub">Panel de control para las dueñas de Kinima.</p>
+        <div className="hq-login-brand"><img src="/logo-navy.svg" alt="Kinima" /><span className="hq-brand-tag">HQ</span></div>
+        <p className="hq-login-sub">Panel de control de Kinima.</p>
         <form onSubmit={onSubmit}>
           <label>
             Correo
