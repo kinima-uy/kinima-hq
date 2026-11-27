@@ -109,3 +109,42 @@ a { color: var(--accent); text-decoration: none; }
 .hq-admin-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .hq-admin-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
 .hq-admin-list li:first-child { border-top: none; padding-top: 0; }
+
+/* Navegación */
+.hq-topbar { flex-wrap: wrap; gap: 10px; }
+.hq-topbar-left { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.hq-nav { display: flex; gap: 4px; }
+.hq-nav a { color: var(--muted); font-weight: 600; font-size: 0.9rem; padding: 6px 10px; border-radius: 8px; }
+.hq-nav a.active { color: var(--accent); background: #ECF5F2; }
+.hq-tag-lectura { background: var(--amarillo); color: var(--ink); }
+.hq-tag-off { background: var(--muted); }
+
+/* Resumen del centro */
+.hq-resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 18px; }
+.hq-stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hq-stat b { font-family: "Fredoka", sans-serif; font-size: 1.5rem; color: var(--ink); }
+.hq-stat span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.hq-stat-fecha b { font-size: 1.05rem; padding: 6px 0 4px; }
+.hq-row { flex-wrap: wrap; }
+.hq-row-resumen { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+.hq-row-resumen + .hq-tag-inactivo { margin-left: 10px; }
+
+/* Cuentas */
+.hq-acciones { display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+.hq-link-quiet { color: var(--muted); }
+.hq-cuenta-inactiva > div:first-child { opacity: 0.6; }
+.hq-small-chk { font-size: 0.85rem; font-weight: 600; }
+.hq-fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+.hq-fieldset.stack { display: flex; flex-direction: column; gap: 14px; }
+.hq-acciones { min-width: 0; }
+.hq-fieldset:disabled input, .hq-fieldset:disabled select { background: var(--bg); }
+.hq-btn-sec { background: var(--panel); color: var(--accent); border: 1px solid var(--line); }
+.hq-filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Historial */
+.hq-actividad { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.hq-actividad li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.hq-actividad li:first-child { border-top: none; padding-top: 0; }
+.hq-origen { flex: none; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-top: 2px; }
+.hq-origen-hq { background: var(--navy); color: #fff; }
+.hq-origen-centro { background: #ECF5F2; color: var(--accent); }

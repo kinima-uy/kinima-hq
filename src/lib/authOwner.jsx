@@ -32,3 +32,7 @@ export function RequireOwner({ children }) {
   if (!owner) return <Navigate to="/ingresar" replace state={{ from: loc.pathname }} />;
   return children;
 }
+
+/* Cuenta de solo lectura (docentes, colaboradores): ve HQ pero no puede cambiar nada.
+   La interfaz esconde los controles; el servidor igual rechaza cualquier cambio. */
+export const useSoloLectura = () => useAuthOwner()?.owner?.role === "viewer";

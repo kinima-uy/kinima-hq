@@ -3,19 +3,22 @@ import { Link } from "react-router-dom";
 import * as api from "../lib/apiOwner.js";
 import { useData } from "../lib/util.js";
 import TopBar from "../components/TopBar.jsx";
+import { ResumenCorto } from "../components/Resumen.jsx";
+import { useSoloLectura } from "../lib/authOwner.jsx";
 
 export default function Centros() {
   const { data: centros, loading, error, reload } = useData(() => api.getCentros(), []);
   const [abierto, setAbierto] = useState(false);
+  const soloLectura = useSoloLectura();
 
   return (
     <div className="hq-screen">
       <TopBar />
       <div className="hq-top">
         <h1>Centros</h1>
-        <button onClick={() => setAbierto((v) => !v)}>{abierto ? "Cancelar" : "+ Nuevo centro"}</button>
+        {!soloLectura && <button onClick={() => setAbierto((v) => !v)}>{abierto ? "Cancelar" : "+ Nuevo centro"}</button>}
       </div>
-      {abierto && <FormNuevoCentro onCreado={() => { setAbierto(false); reload(); }} />}
+      {abierto && !soloLectura && <FormNuevoCentro onCreado={() => { setAbierto(false); reload(); }} />}
       {loading && <p className="hq-muted">Cargando...</p>}
       {error && <p className="hq-error">{error.message}</p>}
       {centros && (
@@ -27,6 +30,7 @@ export default function Centros() {
               <span className="hq-row-nombre">{c.nombre}</span>
               <span className="hq-row-slug">{c.slug}</span>
               {c.ciudad && <span className="hq-row-ciudad">{c.ciudad}</span>}
+              <ResumenCorto resumen={c.resumen} />
               {!c.active && <span className="hq-tag-inactivo">Inactivo</span>}
             </Link>
           ))}
